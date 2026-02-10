@@ -1,0 +1,97 @@
+﻿@{
+    // Page title displayed in browser tab
+    ViewData["Title"] = "Purchase Invoice";
+
+    // Extracts Purchase ID from the URL
+    // Used by JavaScript to fetch invoice details
+    var purchaseId = Context.Request.Path.Value.Split('/').Last();
+}
+
+<!-- External CSS file for invoice layout and print styling -->
+<link rel="stylesheet" href="~/css/invoice.css" />
+
+<!-- Main invoice container -->
+<!-- data-purchaseid is used for AJAX-based data retrieval -->
+<div class="invoice-container" data-purchaseid="@purchaseId">
+
+    <!-- INVOICE HEADER SECTION -->
+    <!-- Displays basic purchase and vendor information -->
+    <div class="invoice-header">
+        <div>
+            <h2>Purchase Invoice</h2>
+
+            <!-- Auto-generated GRN number -->
+            <p><b>GRN No:</b> <span id="grnText"></span></p>
+
+            <!-- Purchase date -->
+            <p><b>Date:</b> <span id="dateText"></span></p>
+
+            <!-- Vendor name -->
+            <p><b>Vendor Name:</b> <span id="vendorText"></span></p>
+
+            <!-- Current purchase status -->
+            <p><b>Status:</b> <span id="statusText"></span></p>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- INVOICE ITEMS TABLE -->
+    <!-- Displays list of purchased products -->
+    <table class="invoice-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+
+                <!-- Center aligned for quantity -->
+                <th class="center">Quantity</th>
+
+                <!-- Right aligned for currency -->
+                <th class="right">Price</th>
+                <th class="right">Total</th>
+            </tr>
+        </thead>
+
+        <!-- Table body -->
+        <!-- Invoice items loaded dynamically using AJAX -->
+        <tbody id="invoiceBody">
+            <!-- Data injected via JavaScript -->
+        </tbody>
+    </table>
+
+    <!-- GRAND TOTAL SECTION -->
+    <!-- Displays total invoice amount -->
+    <div class="invoice-total">
+        Total Amount: ₹ <span id="grandTotal">0.00</span>
+    </div>
+
+    <!-- ACTION BUTTONS SECTION -->
+    <!-- Allows user to manage purchase status -->
+    <div class="invoice-actions">
+
+        <!-- Cancels the purchase without deleting records -->
+        <button id="cancelBtn" class="btn-cancel">
+            Cancel Purchase
+        </button>
+
+        <!-- Permanently deletes the purchase record -->
+        <button id="deleteBtn" class="btn-delete">
+            Delete Purchase
+        </button>
+
+        <!-- Prints the invoice using browser print functionality -->
+        <button onclick="window.print()" class="btn-print">
+            Print
+        </button>
+
+        <!-- Navigates back to purchase list page -->
+        <a href="/Purchase/PurchaseList" class="btn-back">
+            Back
+        </a>
+    </div>
+
+</div>
+
+<!-- External JavaScript file -->
+<!-- Handles invoice data loading, cancel/delete logic, and totals -->
+<script src="~/js/invoice.js"></script>

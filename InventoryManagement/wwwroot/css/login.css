@@ -1,0 +1,70 @@
+﻿/* Full-page container for login screen */
+/* Applies background image with dark overlay */
+.login-body {
+    min-height: 100vh; /* Covers full viewport height */
+    /* Background image with gradient overlay for better contrast */
+    background: linear-gradient( rgba(0,0,0,0.45), rgba(0,0,0,0.45) ), url("/images/login.png") no-repeat center center fixed;
+    background-size: cover; /* Scales image to cover entire screen */
+    /* Centers login card both vertically and horizontally */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Login card container */
+/* Holds login form elements */
+.login-card {
+    width: 360px; /* Fixed width for consistent layout */
+    padding: 25px; /* Inner spacing */
+    border-radius: 15px; /* Rounded corners for smooth UI */
+    animation: fadeIn 0.6s ease-in-out; /* Entry animation */
+}
+
+/* Login icon styling */
+/* Displayed above login title */
+.login-icon {
+    font-size: 3rem; /* Large icon size */
+    color: #0d6efd; /* Primary theme color */
+}
+
+/* Login page title */
+/* Displays application or module name */
+.login-title {
+    margin-top: 10px;
+    font-weight: 600; /* Semi-bold text */
+    letter-spacing: 0.5px; /* Slight spacing for readability */
+}
+
+/* Login subtitle */
+/* Used for descriptive text */
+.login-subtitle {
+    font-size: 0.9rem; /* Smaller font size */
+    color: #6c757d; /* Muted gray color */
+}
+
+/* Login button styling */
+/* Enhances button appearance */
+.login-btn {
+    border-radius: 10px; /* Rounded button */
+    font-weight: 500; /* Medium font weight */
+}
+
+/* Input field styling */
+/* Applies to all input controls */
+.form-control {
+    border-radius: 10px; /* Rounded input fields */
+}
+
+/* Fade-in animation */
+/* Smooth appearance of login card */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Starts invisible */
+        transform: translateY(15px); /* Slight downward position */
+    }
+
+    to {
+        opacity: 1; /* Fully visible */
+        transform: translateY(0); /* Final position */
+    }
+}

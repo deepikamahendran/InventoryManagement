@@ -1,0 +1,99 @@
+﻿@{
+    ViewBag.Title = "Products";
+}
+
+<h3 class="mb-4">Product Management</h3>
+
+<!-- ADD PRODUCT -->
+<div class="card product-card mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-3">
+                <label class="form-label">Product Name</label>
+                <input id="pname" class="form-control" />
+                <small class="text-danger d-none" id="nameError">Required</small>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Price</label>
+                <input id="pprice" type="number" class="form-control" />
+                <small class="text-danger d-none" id="priceError">Invalid price</small>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Description</label>
+                <input id="pdesc" class="form-control" />
+                <small class="text-danger d-none" id="descError">Required</small>
+
+            </div>
+
+            <div class="col-md-2">
+                <button id="addBtn" class="btn btn-success w-100">
+                    Add
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCT TABLE -->
+<table class="table product-table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th width="120">Price</th>
+            <th>Description</th>
+            <th width="140">Action</th>
+        </tr>
+    </thead>
+    <tbody id="productBody">
+        <!-- AJAX rows -->
+    </tbody>
+</table>
+
+
+<!-- EDIT PRODUCT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Product</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="editId" />
+
+                <div class="mb-2">
+                    <label>Product Name</label>
+                    <input id="editName" class="form-control" />
+                </div>
+
+                <div class="mb-2">
+                    <label>Price</label>
+                    <input id="editPrice" type="number" class="form-control" />
+                </div>
+
+                <div class="mb-2">
+                    <label>Description</label>
+                    <input id="editDesc" class="form-control" />
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" onclick="updateProduct()">Update</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="~/js/product.js"></script>
+}

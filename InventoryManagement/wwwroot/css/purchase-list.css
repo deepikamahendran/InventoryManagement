@@ -1,0 +1,85 @@
+﻿/* Purchase list table */
+/* Displays all purchase records */
+.purchase-table {
+    width: 100%; /* Full width table */
+    border-collapse: collapse; /* Removes double borders */
+}
+
+    /* Table cell styling */
+    .purchase-table th,
+    .purchase-table td {
+        border: 1px solid #ccc; /* Light border for clarity */
+        padding: 8px; /* Cell spacing */
+    }
+
+    /* Table header styling */
+    /* Dark header for strong contrast */
+    .purchase-table th {
+        background: #222; /* Dark background */
+        color: #fff; /* White text */
+    }
+
+/* Utility class for right-aligned text */
+/* Used for numeric values */
+.right {
+    text-align: right;
+}
+
+/* Utility class for center-aligned text */
+.center {
+    text-align: center;
+}
+
+/* Header row styling */
+/* Aligns page title and action button */
+.header-row {
+    display: flex; /* Flexible layout */
+    justify-content: space-between; /* Title on left, button on right */
+    align-items: center; /* Vertical alignment */
+    margin-bottom: 15px;
+}
+
+/* Add New Purchase button */
+/* Primary action button */
+.btn-add {
+    background: #0d6efd; /* Primary blue */
+    color: #fff;
+    padding: 6px 12px;
+    text-decoration: none; /* Removes underline */
+}
+
+/* View button */
+/* Used to view purchase details */
+.btn-view {
+    background: #198754; /* Success green */
+    color: #fff;
+    padding: 4px 10px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Status badge base styling */
+/* Used to display purchase status */
+.badge {
+    padding: 4px 8px;
+    color: white;
+    font-size: 13px;
+}
+
+    /* Active purchase badge */
+    /* Indicates valid or completed purchase */
+    .badge.active {
+        background: green;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 6px;
+    }
+
+    /* Cancelled purchase badge */
+    /* Indicates cancelled purchase */
+    .badge.cancelled {
+        background: red;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 6px;
+    }

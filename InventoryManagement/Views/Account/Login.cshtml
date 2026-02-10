@@ -1,0 +1,108 @@
+﻿@{
+    // Disable shared layout
+    // Login page uses its own standalone design
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="'''//en ">
+<head>
+    <meta charset="utf-8" />
+    <title>Admin Login | Inventory Management System</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+          rel="stylesheet" />
+
+    <!-- External CSS -->
+    <link href="~/css/login.css" rel="stylesheet" />
+</head>
+
+<body class="login-body">
+
+    <!-- ================= LOGIN CARD ================= -->
+    <!-- Centered login container -->
+    <div class="card login-card shadow-lg">
+
+        <!-- ================= HEADER ================= -->
+        <div class="text-center mb-3">
+            <!-- Application icon -->
+            <i class="bi bi-box-seam login-icon"></i>
+            <!-- App title -->
+            <h4 class="login-title">Inventory Management System</h4>
+            <!-- Page subtitle -->
+            <div class="login-subtitle">Admin Login</div>
+        </div>
+
+        <!-- ================= ERROR MESSAGE ================= -->
+        <!-- Displays login error sent from controller -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center py-2">
+                @ViewBag.Error
+            </div>
+        }
+
+        <!-- ================= LOGIN FORM ================= -->
+        <!-- Submits data to AccountController Login (POST) -->
+        <form method="post">
+
+            <!-- Username field -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <div class="input-group">
+
+                    <!-- User icon -->
+                    <span class="input-group-text">
+                        <i class="bi bi-person"></i>
+                    </span>
+
+                    <!-- Username input -->
+                    <input name="username"
+                           class="form-control"
+                           placeholder="Enter Username"
+                           required />
+                </div>
+            </div>
+
+            <!-- Password field -->
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+
+                    <!-- Lock icon -->
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
+                    <!-- Password input -->
+                    <input name="password"
+                           type="password"
+                           class="form-control"
+                           placeholder="Enter Password"
+                           required />
+                </div>
+            </div>
+
+            <!-- Login button -->
+            <button class="btn btn-primary w-100 login-btn">
+                <i class="bi bi-box-arrow-in-right me-1"></i>
+                Login
+            </button>
+
+        </form>
+        <!-- ================= FOOTER ================= -->
+        <div class="text-center mt-3 small text-muted">
+            © 2026 Inventory System
+        </div>
+
+    </div>
+
+</body>
+</html>

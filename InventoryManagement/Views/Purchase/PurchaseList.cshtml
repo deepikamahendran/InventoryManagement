@@ -1,0 +1,49 @@
+﻿<link rel="stylesheet" href="~/css/purchase-list.css" />
+
+<!-- Main container for Purchase List -->
+<div class="container mt-4">
+
+    <!-- Header section -->
+    <!-- Displays page title and Add New Purchase button -->
+    <div class="header-row">
+        <h3>Purchase List</h3>
+
+        <!-- Navigates to Create Purchase page -->
+        <a href="/Purchase/Create" class="btn-add">
+            + Add New
+        </a>
+    </div>
+
+    <!-- Purchase List Table -->
+    <!-- Displays all purchase records -->
+    <table class="purchase-table">
+
+        <!-- Table header -->
+        <thead>
+            <tr>
+                <th>GRN No</th>
+                <th>Purchase Date</th>
+                <th>Vendor Name</th>
+
+                <!-- Right-aligned for currency values -->
+                <th class="right">Total Amount</th>
+
+                <!-- Shows purchase status (Saved / Cancelled / Pending) -->
+                <th>Status</th>
+
+                <!-- Action buttons column (View / Edit) -->
+                <th class="center">Action</th>
+            </tr>
+        </thead>
+
+        <!-- Table body -->
+        <!-- Purchase records are loaded dynamically using AJAX -->
+        <tbody id="purchaseBody">
+            <!-- Data injected via JavaScript -->
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Handles AJAX loading of purchase list and action events -->
+<script src="~/js/purchase-list.js"></script>

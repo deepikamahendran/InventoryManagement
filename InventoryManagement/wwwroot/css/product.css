@@ -1,0 +1,25 @@
+﻿/* Product table header styling */
+/* Improves readability and visual distinction */
+.product-table thead {
+    background-color: #f3f4f6; /* Light gray background for header */
+    text-transform: uppercase; /* Converts header text to uppercase */
+    font-size: 13px; /* Slightly smaller font for table headings */
+}
+
+/* Table row hover effect */
+/* Provides visual feedback on user interaction */
+.product-table tbody tr:hover {
+    background-color: #f9fafb; /* Subtle hover background color */
+}
+
+/* Product card styling */
+/* Used for product summary or container cards */
+.product-card {
+    border-radius: 10px; /* Rounded corners for modern UI */
+}
+
+/* Validation error message styling */
+/* Used for form field error display */
+small.text-danger {
+    font-size: 12px; /* Smaller font for validation messages */
+}

@@ -1,0 +1,144 @@
+﻿/* Main container for purchase details page */
+/* Provides white background and spacing */
+.purchase-container {
+    background: #fff;
+    padding: 20px;
+}
+
+/* Header section spacing */
+/* Adds gap between GRN, date, and vendor fields */
+.purchase-header div {
+    margin-bottom: 5px;
+}
+
+/* Purchase item entry form */
+/* Uses CSS Grid for structured layout */
+.purchase-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto; /* Product, Qty, Price, Action */
+    gap: 10px; /* Space between fields */
+    margin: 20px 0;
+}
+
+    /* Input and select styling inside purchase form */
+    /* Improves readability and consistency */
+    .purchase-form select,
+    .purchase-form input {
+        padding: 6px;
+    }
+
+/* Purchase items table */
+/* Displays added products in tabular format */
+.purchase-table {
+    width: 100%;
+    border-collapse: collapse; /* Removes double borders */
+}
+
+    /* Table cell styling */
+    .purchase-table th,
+    .purchase-table td {
+        border: 1px solid #ddd; /* Light border */
+        padding: 8px; /* Cell padding */
+    }
+
+    /* Table header styling */
+    .purchase-table th {
+        background: #f4f4f4; /* Light gray header */
+    }
+
+/* Total amount box */
+/* Displays cumulative purchase amount */
+.total-box {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Action buttons container */
+/* Aligns buttons to the right */
+.action-buttons {
+    margin-top: 20px;
+    text-align: right;
+}
+
+    /* Common styling for action buttons */
+    .action-buttons button {
+        padding: 8px 14px;
+        margin-left: 10px;
+    }
+
+/* Cancel button */
+/* Used to discard changes */
+.cancel {
+    background: #6c757d; /* Neutral gray */
+    color: white;
+}
+
+/* Save button */
+/* Used to save purchase details */
+.save {
+    background: #198754; /* Success green */
+    color: white;
+}
+
+
+/* ===== TABLE ROW ACTION BUTTONS ===== */
+
+/* Common action button styling */
+.action-btn {
+    padding: 4px 10px;
+    font-size: 14px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+/* Edit button */
+/* Enables editing of item row */
+.btn-edit {
+    background-color: #0d6efd; /* Primary blue */
+    color: #fff;
+    border: none;
+}
+
+/* Update button */
+/* Saves updated item details */
+.btn-update {
+    background-color: #198754; /* Success green */
+    color: #fff;
+    border: none;
+}
+
+/* Delete button */
+/* Removes item from purchase list */
+.btn-delete {
+    background-color: #dc3545; /* Danger red */
+    color: #fff;
+    border: none;
+}
+
+
+/* ===== QUANTITY INPUT ===== */
+
+/* Quantity input width */
+/* Keeps input compact */
+.qty-input {
+    width: 80px;
+}
+
+
+/* ===== GRAND TOTAL SECTION ===== */
+
+/* Total amount container */
+/* Aligns total to the right */
+.total-box {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+    /* Total amount value styling */
+    .total-box span {
+        font-size: 22px;
+        font-weight: bold;
+        color: #000;
+    }

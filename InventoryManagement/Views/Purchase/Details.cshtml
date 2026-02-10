@@ -1,0 +1,97 @@
+﻿@{
+    // Page title displayed in browser tab
+    ViewData["Title"] = "Purchase Details";
+
+    // Extracts Purchase ID from the URL
+    // Used for fetching purchase-related data via JavaScript
+    var purchaseId = Context.Request.Path.Value.Split('/').Last();
+
+    // List of products passed from controller using ViewBag
+    var products = ViewBag.Products;
+}
+
+<link href="~/css/purchase-details.css" rel="stylesheet" />
+
+<!-- Main container for purchase details -->
+<!-- data-purchaseid is used by JavaScript for API calls -->
+<div class="purchase-container" data-purchaseid="@purchaseId">
+
+    <!-- Page heading -->
+    <h3>Purchase Details</h3>
+    <hr />
+
+    <!-- PURCHASE HEADER SECTION -->
+    <!-- Displays basic purchase information -->
+    <div class="purchase-header">
+        <!-- Displays auto-generated GRN number -->
+        <div><b>GRN NO:</b> <span id="grnText"></span></div>
+        <!-- Displays purchase date -->
+        <div><b>Date:</b> <span id="dateText"></span></div>
+        <!-- Displays vendor name -->
+        <div><b>Vendor Name:</b> <span id="vendorText"></span></div>
+    </div>
+
+    <!-- FORM -->
+    <div class="purchase-form">
+        <!-- PURCHASE FORM SECTION -->
+        <!-- Used to add products to the purchase -->
+        <select id="productId">
+
+            <!-- Product dropdown -->
+            <!-- Populated dynamically from database -->
+            <option value="">Select Product</option>
+            @foreach (var p in products)
+            {
+                <!-- Displays product name with product ID as value -->
+                <option value="@p.ProductId">@p.ProductName</option>
+            }
+        </select>
+
+        <!-- Quantity input -->
+        <!-- Minimum quantity is set to 1 -->
+        <input type="number" id="qty" placeholder="Quantity" min="1" />
+
+        <!-- Price field -->
+        <!-- Price is auto-filled based on selected product -->
+        <input type="text" id="price" placeholder="Price" readonly />
+
+        <!-- Add button -->
+        <!-- Adds selected product to purchase table -->
+        <button id="addBtn">Add</button>
+    </div>
+
+    <!-- PURCHASE ITEMS TABLE -->
+    <!-- Displays all added products -->
+    <table class="purchase-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <!-- Table body updated dynamically using JavaScript -->
+        <tbody id="itemsBody"></tbody>
+    </table>
+
+    <hr />
+
+    <!-- GRAND TOTAL SECTION -->
+    <!-- Displays total purchase amount -->
+    <div class="total-box">
+        Total Amount: ₹ <span id="grandTotal">0</span>
+    </div>
+
+    <!-- ACTION BUTTONS SECTION -->
+    <!-- Cancel resets or redirects the user -->
+    <!-- Save persists purchase data to the database -->
+    <div class="action-buttons">
+        <button id="cancelBtn" class="cancel">Cancel</button>
+        <button id="saveBtn" class="save">Save Purchase</button>
+    </div>
+</div>
+
+<script src="~/js/purchase-details.js"></script>

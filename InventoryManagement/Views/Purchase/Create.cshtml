@@ -1,0 +1,31 @@
+﻿<!-- Displays the title centered at the top -->
+<h3 class="text-center mb-4">Create Purchase</h3>
+
+<!-- Centered with shadow for better UI appearance -->
+<div class="card p-4 shadow-sm col-md-6 mx-auto">
+
+    <!-- GRN No is auto-generated and displayed as read-only -->
+    <div class="mb-3">
+        <label class="form-label">GRN No</label>
+        <input id="grnNo" class="form-control" placeholder="GRN NO" readonly />
+    </div>
+
+    <!-- Vendor Name Input Field -->
+    <div class="mb-2">
+        <label class="form-label">Vendor Name</label>
+        <input id="vendorName" class="form-control" />
+        <small id="vendorError" class="text-danger d-none">
+            Vendor name is required
+        </small>
+    </div>
+
+    <!-- Create Purchase Button -->
+    <!-- Triggers purchase creation process via JavaScript -->
+    <button id="createBtn" class="btn btn-success w-100 mt-3">
+        Create Purchase
+    </button>
+</div>
+
+@section Scripts {
+    <script src="~/js/purchase-create.js"></script>
+}

@@ -1,0 +1,26 @@
+﻿/* Centers the dashboard content vertically within the viewport */
+/* Adjusts height by subtracting navbar space */
+.dashboard-center {
+    min-height: calc(100vh - 120px); /* Ensures full screen coverage excluding navbar */
+    display: flex; /* Enables flexible layout */
+    flex-direction: column; /* Aligns elements vertically */
+    justify-content: center; /* Centers content vertically */
+}
+
+/* Card styling for dashboard sections */
+/* Provides a clean and modern UI appearance */
+.dashboard-card {
+    background: #ffffff; /* White background for contrast */
+    border-radius: 18px; /* Rounded corners for smooth UI */
+    padding: 30px; /* Inner spacing for content */
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08); /* Soft shadow for depth */
+    text-align: center; /* Centers text inside the card */
+    transition: all 0.3s ease; /* Smooth animation on hover */
+}
+
+    /* Hover effect for dashboard cards */
+    /* Enhances user interaction feedback */
+    .dashboard-card:hover {
+        transform: translateY(-6px); /* Slight lift effect on hover */
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12); /* Stronger shadow on hover */
+    }
